@@ -16,7 +16,7 @@ Reproduce every number with `python scripts/cost_model.py` (or
 | **GitHub Actions artifacts & cache** | ₹0 incremental | Public-repo standard usage is not metered; retention capped by workflow (14–30 days) | Keep `.xcresult`/videos small; delete unneeded runs; no paid larger runners |
 | **XcodeGen** | ₹0 | Open-source tool (MIT), installed in CI with Homebrew | Install time seconds; generated `.xcodeproj` is committed |
 | **Swift toolchain on Windows** (local editing/tests) | ₹0 | Official free toolchain | Optional local install; VS C++ workload needed only for local compilation. CI proves Windows with `tryswift/setup-swift` |
-| **GitHub Free plan** (no card added) | ₹0 | 2,000 Actions minutes/month private + 500 MB Packages/artifacts; irrelevant while the repo is public | Do not move the repo private without budgeting $12 included compute |
+| **GitHub Free plan** (no card added) | ₹0 | Private-repo included compute: $12/month (≈193.5 macOS min), 500 MB Packages/artifacts; irrelevant while the repo is public | Do not move the repo private without budgeting the included compute |
 | **Blacksmith** (optional, not in default path) | ₹0 up to 150 macOS min/month | **3,000 x64 2-vCPU min per organisation** = 150 macOS 6-vCPU min (250 flex) | Org-only; install GitHub App; set **$0 blocking spend limit**. Not live-verified. |
 | **Codemagic free** (fallback only) | ₹0 | 250 macOS M2 min/month, 1 parallel build, 120-min build cap | Personal account; do not enable paid overage |
 | **Bitrise Hobby** (fallback only) | ₹0 | 500 shared min/month, 1 private app + unlimited public apps | Card verification required; leave PAYG off (cap would be $15 if on) |
