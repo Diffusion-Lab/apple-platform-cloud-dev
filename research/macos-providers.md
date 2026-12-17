@@ -101,8 +101,9 @@ Full detail: `research/blacksmith-analysis.md`.
   (25 GB/repo/week), optional SSH into running jobs for debugging.
 - **Weaknesses for this budget:** 150 free macOS minutes is only ~5 full CI
   runs; paid overage is ₹7.38/min, so ₹200 buys 27 extra minutes.
-- **Status in this repository:** configured through the `MACOS_RUNNER` variable
-  and documented; **not executed** (no Blacksmith account/org app installed).
+- **Status in this repository:** switchable with `bash scripts/use-blacksmith.sh`
+  (literal label rewrite to `blacksmith-6vcpu-macos-27`); **not executed**
+  (no Blacksmith account/org app installed).
 
 ## 5. Persistent Mac providers (compared, not recommended)
 

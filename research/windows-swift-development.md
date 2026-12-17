@@ -31,14 +31,17 @@ the Marketplace. The extension automatically detects the installed toolchain
 > install Xcode, Apple SDKs, SwiftUI, UIKit, Combine, the iOS simulator or any
 > Apple framework. VS Code cannot build an iOS app on Windows.
 
-The toolchain was deliberately **not installed on this Windows machine during
+The toolchain was deliberately **not installed on this Windows laptop during
 the research** (the Visual Studio C++ workload is a multi-gigabyte install).
 That is a convenience, not a blocker: `examples/minimal-swift-project/FocusCore`
-is a Foundation-only package, and the repository's CI runs `swift test` on a
-Linux runner as the fast path. The same `swift test` command works on a Windows
-machine once the toolchain above is installed. If you want a cloud proof on a
-real Windows host, add a `windows-latest` job that uses
-`compnerd/gha-setup-swift` or `tryswift/setup-swift` and run `swift test`.
+is a Foundation-only package. The repository's CI proves the Windows path on a
+real Windows host: the `core-tests-windows` job runs on `windows-latest`,
+installs Swift **6.4.1** with the verified `tryswift/setup-swift@v1.3.0` action
+(`windows-minimal: true`), and runs `swift test --parallel`. In the executed CI
+run it compiled with target `x86_64-unknown-windows-msvc` and passed all 9
+tests; the job took about 2 minutes 16 seconds including toolchain download.
+The identical `swift test` command works on this laptop once the toolchain
+above is installed.
 
 ## 2. Capability matrix
 
@@ -121,6 +124,8 @@ FocusGarden/                     ← thin SwiftUI app, built only in cloud macOS
   whose logic is simple by design so cloud-only iteration stays cheap.
 - The fast CI job `core-tests` runs `swift test --parallel` in `FocusCore` on
   `ubuntu-latest` (Swift preinstalled, free, finishes in well under a minute).
+- The `core-tests-windows` job runs the same tests on `windows-latest` with
+  Swift 6.4.1 (verified: 9 tests passed, `x86_64-unknown-windows-msvc`).
   Local Windows `swift test` is the same command once the toolchain is installed.
 
 ## 4. Common myths to avoid

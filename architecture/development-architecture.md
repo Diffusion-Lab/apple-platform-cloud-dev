@@ -157,10 +157,11 @@ simulator for layout, and state the hardware limitation.
 
 | Item | Status |
 | --- | --- |
-| `xcode-27` label exists for public standard runners, Xcode 27.1 default, iOS 27.x simulators | Verified from GitHub docs + `actions/runner-images` README; live job execution recorded in `reports/verification-log.md` |
-| Public repo standard macOS runners are free and unlimited | Verified from GitHub billing docs; our runs used public repo and no card |
+| `xcode-27` label exists for public standard runners, Xcode 27.1 default, iOS 27.x simulators | Verified live: runner reports macOS 27.0.1, Xcode 27.1 (27A9275), Swift 6.4, iPhone Simulator SDK 27.1, iOS 27.0/27.1/27.2 runtimes; job started immediately on the public personal repo |
+| Public repo standard macOS runners are free and unlimited | Verified from GitHub billing docs; all runs used the public `spaxe-dev` repo with no card and no charges |
+| Org `Diffusion-Lab` mirror | Literal macOS jobs queued indefinitely on the free org repo; canonical working repo moved to the public personal repo. The org copy is a mirror only. |
 | Build, unit tests, UI tests, screenshots, gallery generation, release validation, offline rebuild | **Executed** via GitHub Actions; see `reports/verification-log.md` for exact run IDs and results |
 | Blacksmith labels `blacksmith-6vcpu-macos-27`, 20× multiplier, org-only rule | Verified from Blacksmith docs; **not executed** (no Blacksmith account) |
 | Free-tier eligibility for your specific Blacksmith orgs | Unverified; requires installing the Blacksmith GitHub App and checking the dashboard |
-| Swift on Windows local `swift test` execution | Documented; not run on this laptop (toolchain not installed). Same package is tested on Linux CI. |
-| Fixed Windows local `swift test` execution | Documented; not run on this laptop (toolchain not installed). Same package is tested on Linux CI. |
+| Swift on Windows: cloud proof | **Executed** on `windows-latest` with Swift 6.4.1: 9/9 FocusCore tests passed (`x86_64-unknown-windows-msvc`) |
+| Swift on Windows: local laptop run | Not run on this laptop (toolchain/VS C++ workload not installed); same command documented and verified on the Windows runner |

@@ -26,9 +26,15 @@
 5. **Observability by artifact.** Logs, `.xcresult` bundles, screenshots,
    gallery and simulator logs are uploaded with `if: always()` so failures are
    diagnosable without re-running.
-6. **Provider-agnostic runner selection.** `runs-on: ${{ vars.MACOS_RUNNER ||
-   'xcode-27' }}` lets an organisation switch to Blacksmith by setting one
-   variable; the default is free GitHub-hosted macOS 27.
+6. **Provider-agnostic runner selection via a script, not an expression.**
+   All macOS jobs use the literal label `runs-on: xcode-27` (GitHub-hosted,
+   free on public repos). To switch an organisation to Blacksmith, run
+   `bash scripts/use-blacksmith.sh` (rewrites the literal labels to
+   `blacksmith-6vcpu-macos-27`); revert with `bash scripts/use-github-hosted.sh`.
+   We deliberately avoid `runs-on: ${{ vars.X || 'xcode-27' }}`: jobs using a
+   `vars` expression in `runs-on` stayed queued indefinitely in our org tests
+   while identical literal-label jobs started immediately (see
+   `reports/verification-log.md`).
 
 ## 2. Workflow 1 — `ci.yml` (build + unit tests)
 
@@ -46,14 +52,14 @@ plus `workflow_dispatch`. Concurrency group `ci-<workflow>-<ref>` with
 This is the fast, platform-independent logic signal. `ubuntu-latest` ships a
 Swift toolchain; the job completed successfully in the executed run.
 
-### Job `xcode-build` — `xcode-27` (or `vars.MACOS_RUNNER`), timeout 30 min
+### Job `xcode-build` — `xcode-27` (or Blacksmith via `use-blacksmith.sh`), timeout 30 min
 
 | Step | Command / action | Purpose |
 | --- | --- | --- |
 | Checkout | `actions/checkout@v7` | Source |
 | Inspect runner | `bash scripts/inspect-macos-runner.sh` | Record OS, CPU, RAM, disk, preinstalled Xcode/Swift, simulator runtimes, image version in the log |
 | Select Xcode | `bash scripts/select-xcode.sh` | If the active `DEVELOPER_DIR` is older than 27, switch to the newest installed Xcode ≥ 27. On `xcode-27` the default is already 27.x so it is a no-op |
-| Verify Xcode | `bash scripts/inspect-xcode.sh` | Fail unless `xcodebuild -version` major ≥ `REQUIRE_XCODE_MAJOR` (default 27; the variable `vars.REQUIRE_XCODE_MAJOR` exists only for the temporary dev run documented in `reports/verification-log.md`); print SDKs, simulator SDK, runtimes; write a summary |
+| Verify Xcode | `bash scripts/inspect-xcode.sh` | Fail unless `xcodebuild -version` major ≥ `REQUIRE_XCODE_MAJOR` (literal env `"27"` in all workflows); print SDKs, simulator SDK, runtimes; write a summary |
 | Cache | `actions/cache@v6` paths `~/.cache/org.swift.swiftpm`, `~/Library/Caches/org.swift.swiftpm`, `FocusCore/.build`; key `${{ runner.os }}-swiftpm-${{ hashFiles('.../FocusCore/Package.swift') }}` | Speeds up SwiftPM resolution and core rebuilds. On Blacksmith this transparently uses its co-located cache (25 GB free per repo/week). Local package means low cache value today; the wiring is ready for dependencies |
 | Install XcodeGen | `brew install xcodegen` only if `command -v xcodegen` fails | Homebrew is preinstalled on macOS runners; the project generator is not. XcodeGen is a build tool, not shipped in the app |
 | Generate project | `xcodegen generate --spec project.yml` in `$APP_DIR` | Produces `FocusGarden.xcodeproj` from the committed spec |
@@ -201,9 +207,10 @@ during the submission window.
 3. In **Settings → Actions → General**, allow GitHub Actions. No secrets are
    required. Workflow permissions: read-only `contents` is enough.
 4. Optional: add repository variables **Settings → Variables → Actions**:
-   - `MACOS_RUNNER` = `blacksmith-6vcpu-macos-27` (only after installing the
-     Blacksmith GitHub App on the org and setting a $0 blocking spend limit);
-   - `REQUIRE_XCODE_MAJOR` = `27` (default; do not lower it for submission).
+   - no variables are required with the default GitHub-hosted setup. For
+     Blacksmith (org only), install the GitHub App, set a **$0 blocking spend
+     limit**, then run `bash scripts/use-blacksmith.sh` and commit the
+     rewritten workflow labels. Revert with `scripts/use-github-hosted.sh`.
 5. Run **Actions → CI → Run workflow** once to verify the toolchain, then open
    a PR or dispatch Simulator UI tests.
 6. For releases: `git tag v1.0 && git push origin v1.0` or dispatch **Release

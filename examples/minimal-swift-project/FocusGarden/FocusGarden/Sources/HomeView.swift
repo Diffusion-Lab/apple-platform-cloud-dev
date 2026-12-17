@@ -83,11 +83,12 @@ struct HomeView: View {
                 Button(action: store.toggleSession) {
                     Text(primaryButtonTitle)
                         .font(.headline)
+                        .foregroundStyle(Color.white)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 4)
+                        .padding(.vertical, 14)
+                        .background(Color.brandButtonFill, in: Capsule())
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("startFocusButton")
 
                 NavigationLink {
@@ -100,6 +101,7 @@ struct HomeView: View {
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.large)
+                .tint(Color.brandTint)
                 .accessibilityIdentifier("openGardenButton")
             }
             .padding(24)

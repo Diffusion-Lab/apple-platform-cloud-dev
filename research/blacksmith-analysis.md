@@ -149,15 +149,18 @@ wait up to 24 hours). On 12-vCPU it buys 13.6 minutes. In other words:
 
 ## 5. Blacksmith as an optional overflow runner (configuration)
 
-The workflows in this repository select their runner with:
+The workflows default to the literal label `runs-on: xcode-27` (GitHub-hosted,
+free on public repos). To switch an organisation's copy to Blacksmith:
 
-```yaml
-runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+```bash
+bash scripts/use-blacksmith.sh                 # blacksmith-6vcpu-macos-27
+bash scripts/use-github-hosted.sh              # revert to xcode-27
 ```
 
-- Default (no variable): `xcode-27`, GitHub-hosted, free on public repos.
-- Blacksmith mode: set repository/org variable
-  `MACOS_RUNNER=blacksmith-6vcpu-macos-27`. No workflow edits are needed.
+- We first tried `runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}`; jobs using
+  that expression stayed queued in our org repo while identical literal-label
+  jobs started immediately, so the repository uses literal labels and a small
+  rewrite script instead.
 - On a Blacksmith macOS 27 runner, Xcode 27 is selected by default, so
   `scripts/select-xcode.sh` and `scripts/inspect-xcode.sh` pass without changes.
 - Keep `timeout-minutes` at 30–45 per job; 6-vCPU is the smallest macOS size.
