@@ -17,6 +17,7 @@ env:
   APP_DIR: examples/minimal-swift-project/FocusGarden
   CORE_DIR: examples/minimal-swift-project/FocusCore
   ARTIFACTS: artifacts/ci
+  REQUIRE_XCODE_MAJOR: ${{ vars.REQUIRE_XCODE_MAJOR || '27' }}
 
 jobs:
   core-tests:

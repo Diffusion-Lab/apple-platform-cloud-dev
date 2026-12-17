@@ -31,6 +31,7 @@ concurrency:
 
 env:
   APP_DIR: examples/minimal-swift-project/FocusGarden
+  REQUIRE_XCODE_MAJOR: ${{ vars.REQUIRE_XCODE_MAJOR || '27' }}
 
 jobs:
   simulator-ui:
