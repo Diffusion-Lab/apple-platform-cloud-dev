@@ -1,0 +1,23 @@
+# Build outputs and run artifacts
+.build/
+artifacts/
+DerivedData/
+*.xcresult
+*.xcarchive
+*.dSYM/
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved.orig
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

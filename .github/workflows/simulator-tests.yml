@@ -1,0 +1,129 @@
+name: Simulator UI tests
+
+on:
+  pull_request:
+    paths:
+      - 'examples/minimal-swift-project/**'
+      - 'scripts/**'
+      - '.github/workflows/simulator-tests.yml'
+  workflow_dispatch:
+    inputs:
+      device_name:
+        description: 'Simulator device name to use (for example: iPhone 17)'
+        required: false
+        default: 'iPhone 17'
+      skip_ui_tests:
+        description: 'Set to 1 to boot, install, launch and screenshot without running XCUITests'
+        required: false
+        default: '0'
+      run_ipad_matrix:
+        description: 'Also run the same UI suite on an iPad simulator (second macOS job)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: simulator-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_DIR: examples/minimal-swift-project/FocusGarden
+
+jobs:
+  simulator-ui:
+    name: UI tests + screenshots (${{ inputs.device_name || 'iPhone 17' }})
+    # Public repos: standard GitHub-hosted macOS runners are free and unlimited.
+    # Blacksmith (org only): set repository variable MACOS_RUNNER=blacksmith-6vcpu-macos-27.
+    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+    timeout-minutes: 45
+    env:
+      ARTIFACTS_DIR: artifacts/simulator
+      DERIVED_DATA: ${{ runner.temp }}/DerivedData
+      DEVICE_NAME: ${{ inputs.device_name || 'iPhone 17' }}
+      SKIP_UI_TESTS: ${{ inputs.skip_ui_tests || '0' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Inspect runner and select Xcode 27
+        run: |
+          bash scripts/inspect-macos-runner.sh
+          bash scripts/select-xcode.sh
+          bash scripts/inspect-xcode.sh
+
+      - name: Install XcodeGen (only if absent)
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        working-directory: ${{ env.APP_DIR }}
+        run: xcodegen generate --spec project.yml
+
+      - name: Boot, build, install, launch, screenshot, UI test, collect logs
+        run: bash scripts/run-simulator-tests.sh
+
+      - name: Upload screenshots, gallery, logs and xcresults
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: simulator-artifacts-${{ strategy.job-index }}
+          path: artifacts/simulator
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Shut down simulators
+        if: always()
+        run: xcrun simctl shutdown all >/dev/null 2>&1 || true
+
+  simulator-ipad:
+    name: UI tests + screenshots (iPad Pro 11-inch, M5)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_ipad_matrix }}
+    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+    timeout-minutes: 45
+    env:
+      ARTIFACTS_DIR: artifacts/simulator-ipad
+      DERIVED_DATA: ${{ runner.temp }}/DerivedData-iPad
+      DEVICE_NAME: iPad Pro 11-inch (M5)
+      SKIP_UI_TESTS: '0'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Inspect runner and select Xcode 27
+        run: |
+          bash scripts/inspect-macos-runner.sh
+          bash scripts/select-xcode.sh
+          bash scripts/inspect-xcode.sh
+
+      - name: Install XcodeGen (only if absent)
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        working-directory: ${{ env.APP_DIR }}
+        run: xcodegen generate --spec project.yml
+
+      - name: Run the same UI suite on iPad
+        run: bash scripts/run-simulator-tests.sh
+
+      - name: Upload iPad screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: simulator-artifacts-ipad
+          path: artifacts/simulator-ipad
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Shut down simulators
+        if: always()
+        run: xcrun simctl shutdown all >/dev/null 2>&1 || true

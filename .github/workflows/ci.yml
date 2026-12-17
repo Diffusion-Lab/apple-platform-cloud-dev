@@ -1,0 +1,149 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_DIR: examples/minimal-swift-project/FocusGarden
+  CORE_DIR: examples/minimal-swift-project/FocusCore
+  ARTIFACTS: artifacts/ci
+
+jobs:
+  core-tests:
+    name: FocusCore tests (Linux, cents-free)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: examples/minimal-swift-project/FocusCore
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run platform-independent unit tests
+        run: swift test --parallel
+
+  xcode-build:
+    name: Xcode 27 build + unit tests (macOS)
+    # Public repos: standard GitHub-hosted runners are free and unlimited.
+    # Blacksmith (org only): set repository variable MACOS_RUNNER=blacksmith-6vcpu-macos-27.
+    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Inspect runner hardware and image
+        run: bash scripts/inspect-macos-runner.sh
+
+      - name: Select Xcode 27 or later
+        run: bash scripts/select-xcode.sh
+
+      - name: Verify Xcode 27 and installed SDKs
+        run: bash scripts/inspect-xcode.sh
+
+      - name: Cache SwiftPM caches and Core build output
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/org.swift.swiftpm
+            ~/Library/Caches/org.swift.swiftpm
+            examples/minimal-swift-project/FocusCore/.build
+          key: ${{ runner.os }}-swiftpm-${{ hashFiles('examples/minimal-swift-project/FocusCore/Package.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-swiftpm-
+
+      - name: Install XcodeGen (only if absent)
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project from project.yml
+        working-directory: ${{ env.APP_DIR }}
+        run: xcodegen generate --spec project.yml
+
+      - name: Resolve Swift packages
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project FocusGarden.xcodeproj \
+            -scheme FocusGarden \
+            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages"
+
+      - name: Pick a simulator device
+        id: sim
+        run: |
+          UDID="$(bash scripts/list-simulators.sh --pick 'iPhone 17')"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing and report warnings
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          set -o pipefail
+          LOG_DIR="$GITHUB_WORKSPACE/$ARTIFACTS/logs"
+          RESULT_DIR="$GITHUB_WORKSPACE/$ARTIFACTS/result-bundles"
+          mkdir -p "$LOG_DIR" "$RESULT_DIR"
+          rm -rf "$RESULT_DIR/build.xcresult"
+
+          xcodebuild build-for-testing \
+            -project FocusGarden.xcodeproj \
+            -scheme FocusGarden \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -resultBundlePath "$RESULT_DIR/build.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            > >(tee "$LOG_DIR/build.log") 2> >(tee "$LOG_DIR/build.err" >&2)
+
+          WARNINGS="$(grep -h -c 'warning:' "$LOG_DIR/build.log" "$LOG_DIR/build.err" 2>/dev/null | awk '{s+=$1} END {print s+0}')"
+          ERRORS="$(grep -h -c 'error:' "$LOG_DIR/build.log" "$LOG_DIR/build.err" 2>/dev/null | awk '{s+=$1} END {print s+0}')"
+          {
+            echo "### Build diagnostics"
+            echo
+            echo "- Compiler warnings: **$WARNINGS**"
+            echo "- Compiler errors: **$ERRORS**"
+            echo "- Simulator: \`${{ steps.sim.outputs.udid }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run unit tests on the simulator (FocusGardenTests)
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          set -o pipefail
+          LOG_DIR="$GITHUB_WORKSPACE/$ARTIFACTS/logs"
+          RESULT_DIR="$GITHUB_WORKSPACE/$ARTIFACTS/result-bundles"
+          XCTESTRUN="$(find "$RUNNER_TEMP/DerivedData/Build/Products" -maxdepth 1 -name '*.xctestrun' -print -quit)"
+          echo "xctestrun: $XCTESTRUN"
+          xcodebuild test-without-building \
+            -xctestrun "$XCTESTRUN" \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -only-testing:FocusGardenTests \
+            -resultBundlePath "$RESULT_DIR/unit-tests.xcresult" \
+            > >(tee "$LOG_DIR/unit-tests.log") 2> >(tee "$LOG_DIR/unit-tests.err" >&2)
+
+      - name: Upload build logs and test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-macos-logs
+          path: artifacts/ci
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Shut down simulators
+        if: always()
+        run: xcrun simctl shutdown all >/dev/null 2>&1 || true
