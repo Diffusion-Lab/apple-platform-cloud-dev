@@ -126,10 +126,17 @@ if [[ "$SKIP_UI_TESTS" != "1" ]]; then
   # 4. Run the UI test bundle (navigation, screenshots, accessibility audit)
   # -------------------------------------------------------------------------
   log "xcodebuild test-without-building -only-testing:$UI_TEST_BUNDLE"
+  # Some CoreSimulator services only start after Simulator.app has launched once.
+  open -a Simulator --args -CurrentDeviceUDID "$SIM_UDID" > "$LOG_DIR/open-simulator.log" 2>&1 || true
+  sleep 5
   set +e
   xcodebuild test-without-building \
     -xctestrun "$XCTESTRUN" \
     -destination "platform=iOS Simulator,id=$SIM_UDID" \
+    -destination-timeout 30 \
+    -test-timeouts-enabled YES \
+    -default-test-execution-time-allowance 120 \
+    -maximum-test-execution-time-allowance 180 \
     -resultBundlePath "$UI_RESULT" \
     -only-testing:"$UI_TEST_BUNDLE" \
     > >(tee "$LOG_DIR/ui-tests.log") 2> >(tee "$LOG_DIR/ui-tests.err" >&2)
@@ -146,9 +153,12 @@ xcrun simctl spawn "$SIM_UDID" log show --last 8m --style compact \
   --predicate 'process == "FocusGarden" OR process == "FocusGardenUITests-Runner"' \
   > "$LOG_DIR/simulator-app.log" 2> "$LOG_DIR/simulator-app.err" || true
 
-xcrun simctl spawn "$SIM_UDID" log collect --last 8m \
-  --output "$LOG_DIR/simulator.logarchive" \
-  > "$LOG_DIR/log-collect.log" 2>&1 || true
+# Full simulator .logarchive collection is slow; opt in when needed.
+if [[ "${COLLECT_LOGARCHIVE:-0}" == "1" ]]; then
+  xcrun simctl spawn "$SIM_UDID" log collect --last 5m \
+    --output "$LOG_DIR/simulator.logarchive" \
+    > "$LOG_DIR/log-collect.log" 2>&1 || true
+fi
 
 if [[ -d "$UI_RESULT" ]]; then
   log "Exporting attachments from $UI_RESULT"
