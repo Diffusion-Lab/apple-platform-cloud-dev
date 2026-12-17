@@ -115,10 +115,36 @@ echo "$APP_PATH" > "$ARTIFACTS_DIR/app_path.txt"
 # ---------------------------------------------------------------------------
 log "Installing and launching $BUNDLE_ID"
 xcrun simctl install "$SIM_UDID" "$APP_PATH"
+open -a Simulator --args -CurrentDeviceUDID "$SIM_UDID" > "$LOG_DIR/open-simulator.log" 2>&1 || true
+sleep 3
+
+RECORD_PID=""
+if [[ "${RECORD_VIDEO:-1}" == "1" ]]; then
+  log "Recording simulator video to $SCREENSHOT_DIR/simctl-home.mp4"
+  xcrun simctl io "$SIM_UDID" recordVideo --codec h264 --force "$SCREENSHOT_DIR/simctl-home.mp4" \
+    > "$LOG_DIR/simctl-record.log" 2>&1 &
+  RECORD_PID=$!
+  sleep 3
+fi
+
 xcrun simctl launch "$SIM_UDID" "$BUNDLE_ID" > "$LOG_DIR/simctl-launch.log" 2>&1
 sleep 3
 xcrun simctl io "$SIM_UDID" screenshot "$SCREENSHOT_DIR/simctl-home.png" > "$LOG_DIR/simctl-screenshot.log" 2>&1
+sleep 2
 xcrun simctl terminate "$SIM_UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
+
+if [[ -n "$RECORD_PID" ]]; then
+  kill -INT "$RECORD_PID" 2>/dev/null || true
+  for _ in 1 2 3 4 5; do
+    kill -0 "$RECORD_PID" 2>/dev/null || break
+    sleep 1
+  done
+  if kill -0 "$RECORD_PID" 2>/dev/null; then
+    kill -TERM "$RECORD_PID" 2>/dev/null || true
+  fi
+  wait "$RECORD_PID" 2>/dev/null || true
+  ls -lh "$SCREENSHOT_DIR/simctl-home.mp4" 2>/dev/null || echo "Video was not produced; see $LOG_DIR/simctl-record.log"
+fi
 
 TEST_STATUS=0
 if [[ "$SKIP_UI_TESTS" != "1" ]]; then

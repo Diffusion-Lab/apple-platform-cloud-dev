@@ -123,10 +123,13 @@ Do not depend on a simulator network toggle for compliance.
 - **Host-side `simctl` screenshot** (implemented): captures the real app after
   `simctl launch`, before UI tests run, at full simulator resolution
   (`simctl-home.png`).
-- **Screen recording** (supported by `simctl`; add when needed):
-  `xcrun simctl io <udid> recordVideo --codec=h264 screenshots/demo.mp4 &`, run
-  the interaction, then stop the recorder with `kill -INT <pid>`. Useful for a
-  3-minute submission walkthrough or motion review.
+- **Screen recording** (implemented in `run-simulator-tests.sh`):
+  `xcrun simctl io <udid> recordVideo --codec h264 --force screenshots/simctl-home.mp4 &`,
+  then `simctl launch`, screenshot, `simctl terminate`, and stop the recorder
+  with `kill -INT <pid>` (with TERM fallback). The clip is included as
+  `videos/00-simctl-home.mp4` in `gallery.html`. XCUITest additionally attaches
+  a screen recording automatically when a UI test **fails** (successful runs do
+  not include one; the explicit `simctl` recording covers the demo).
 - **Xcode result bundle**: upload the `.xcresult` for richer test logs and
   attachments; downloadable from the run artifact.
 

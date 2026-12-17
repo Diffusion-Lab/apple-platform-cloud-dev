@@ -1,0 +1,576 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1FC58CFC2799746E0325B6C8 /* FocusCore in Frameworks */ = {isa = PBXBuildFile; productRef = 98978B31191C6AFB675A17D3 /* FocusCore */; };
+		4152F89BBAE6294FD0E8C79F /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4AF09326171EEC38FC69F75 /* Brand.swift */; };
+		4CF6B5BA6E71B4DCABFDB2F6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 555AF38C65897EF0F6255326 /* HomeView.swift */; };
+		6FD536327D9A8058591D8234 /* FocusGardenUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C6CFF49C53116DC176292A5 /* FocusGardenUITests.swift */; };
+		7FFFA9F5C1D89B2C93F2D3FE /* GardenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B531A782E5A4C8FC5C5EE92 /* GardenView.swift */; };
+		ADD187F0DAE5E332A7A5AA6B /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25CCECF42A61C4A04DDB6C19 /* RootView.swift */; };
+		BA4BE37442084EA7D7B12DD3 /* GardenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BC73152DC21A4BDEC8D42AF /* GardenStore.swift */; };
+		CBBDCF1E1CD5EC2AF38029DD /* GardenStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDE4E983B32FD7C27F77E6D6 /* GardenStoreTests.swift */; };
+		F55AD3B753ACD6FC45DC635D /* FocusGardenApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54E63FFEBE3DCE98858AD2EF /* FocusGardenApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1F290F0C1F623331083CF44C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30EC72C5F32B6E230F399E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05F4B41DCC80F95B103E9320;
+			remoteInfo = FocusGarden;
+		};
+		D7AF45232196FB126C138DBD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30EC72C5F32B6E230F399E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 05F4B41DCC80F95B103E9320;
+			remoteInfo = FocusGarden;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0C7C68D01363E7D4174E8D3F /* FocusGardenTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FocusGardenTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		25CCECF42A61C4A04DDB6C19 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		2C6CFF49C53116DC176292A5 /* FocusGardenUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusGardenUITests.swift; sourceTree = "<group>"; };
+		4B531A782E5A4C8FC5C5EE92 /* GardenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenView.swift; sourceTree = "<group>"; };
+		4BC73152DC21A4BDEC8D42AF /* GardenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenStore.swift; sourceTree = "<group>"; };
+		54E63FFEBE3DCE98858AD2EF /* FocusGardenApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusGardenApp.swift; sourceTree = "<group>"; };
+		555AF38C65897EF0F6255326 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		63140DBB0FCFA2027C5D4B35 /* FocusGardenUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FocusGardenUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A3ECE06F3347ACB3331BB9D /* FocusCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FocusCore; path = ../FocusCore; sourceTree = SOURCE_ROOT; };
+		A4AF09326171EEC38FC69F75 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		DD1AB8128E96F601A33AF042 /* FocusGarden.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FocusGarden.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDE4E983B32FD7C27F77E6D6 /* GardenStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenStoreTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5BBB0AAEB31637759606E19C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FC58CFC2799746E0325B6C8 /* FocusCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0E8244699C2771BF475EB81A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				9A3ECE06F3347ACB3331BB9D /* FocusCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		189D4055CA37EA47690BAA28 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DD1AB8128E96F601A33AF042 /* FocusGarden.app */,
+				0C7C68D01363E7D4174E8D3F /* FocusGardenTests.xctest */,
+				63140DBB0FCFA2027C5D4B35 /* FocusGardenUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		205EE253C07020812C624593 /* FocusGarden */ = {
+			isa = PBXGroup;
+			children = (
+				712BDF406A1675871638838C /* Sources */,
+				4DDF97DE1138341BE70653EE /* Tests */,
+				6F8FD1FC1CC15A30483F95F9 /* UITests */,
+			);
+			path = FocusGarden;
+			sourceTree = "<group>";
+		};
+		4DDF97DE1138341BE70653EE /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				FDE4E983B32FD7C27F77E6D6 /* GardenStoreTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		6F8FD1FC1CC15A30483F95F9 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				2C6CFF49C53116DC176292A5 /* FocusGardenUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		712BDF406A1675871638838C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A4AF09326171EEC38FC69F75 /* Brand.swift */,
+				54E63FFEBE3DCE98858AD2EF /* FocusGardenApp.swift */,
+				4BC73152DC21A4BDEC8D42AF /* GardenStore.swift */,
+				4B531A782E5A4C8FC5C5EE92 /* GardenView.swift */,
+				555AF38C65897EF0F6255326 /* HomeView.swift */,
+				25CCECF42A61C4A04DDB6C19 /* RootView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		83590C6720B8DA1B53B9C77B = {
+			isa = PBXGroup;
+			children = (
+				205EE253C07020812C624593 /* FocusGarden */,
+				0E8244699C2771BF475EB81A /* Packages */,
+				189D4055CA37EA47690BAA28 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		05F4B41DCC80F95B103E9320 /* FocusGarden */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 557E2DF3F488B0AA19FF29A3 /* Build configuration list for PBXNativeTarget "FocusGarden" */;
+			buildPhases = (
+				B8D545C009F676E4B26363CE /* Sources */,
+				5BBB0AAEB31637759606E19C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FocusGarden;
+			packageProductDependencies = (
+				98978B31191C6AFB675A17D3 /* FocusCore */,
+			);
+			productName = FocusGarden;
+			productReference = DD1AB8128E96F601A33AF042 /* FocusGarden.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B4704F66F69AECD635A85BF5 /* FocusGardenTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C2184B9F7F487E096F13EA44 /* Build configuration list for PBXNativeTarget "FocusGardenTests" */;
+			buildPhases = (
+				7D148EC782A54F5D392DCA40 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				62D01650D45E6950FFC5414A /* PBXTargetDependency */,
+			);
+			name = FocusGardenTests;
+			packageProductDependencies = (
+			);
+			productName = FocusGardenTests;
+			productReference = 0C7C68D01363E7D4174E8D3F /* FocusGardenTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E92861B1449E5E4814A8CBD9 /* FocusGardenUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A410B07CE9909AAB6BD1B10 /* Build configuration list for PBXNativeTarget "FocusGardenUITests" */;
+			buildPhases = (
+				CAD0680482E7350B20E73122 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				44948E738920DB491491B232 /* PBXTargetDependency */,
+			);
+			name = FocusGardenUITests;
+			packageProductDependencies = (
+			);
+			productName = FocusGardenUITests;
+			productReference = 63140DBB0FCFA2027C5D4B35 /* FocusGardenUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		30EC72C5F32B6E230F399E98 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					05F4B41DCC80F95B103E9320 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					E92861B1449E5E4814A8CBD9 = {
+						TestTargetID = 05F4B41DCC80F95B103E9320;
+					};
+				};
+			};
+			buildConfigurationList = DD01FA0C5BB2D6BACF250D9C /* Build configuration list for PBXProject "FocusGarden" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 83590C6720B8DA1B53B9C77B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				EA50238FB2582728B10CD53D /* XCLocalSwiftPackageReference "../FocusCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 189D4055CA37EA47690BAA28 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				05F4B41DCC80F95B103E9320 /* FocusGarden */,
+				B4704F66F69AECD635A85BF5 /* FocusGardenTests */,
+				E92861B1449E5E4814A8CBD9 /* FocusGardenUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7D148EC782A54F5D392DCA40 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CBBDCF1E1CD5EC2AF38029DD /* GardenStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B8D545C009F676E4B26363CE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4152F89BBAE6294FD0E8C79F /* Brand.swift in Sources */,
+				F55AD3B753ACD6FC45DC635D /* FocusGardenApp.swift in Sources */,
+				BA4BE37442084EA7D7B12DD3 /* GardenStore.swift in Sources */,
+				7FFFA9F5C1D89B2C93F2D3FE /* GardenView.swift in Sources */,
+				4CF6B5BA6E71B4DCABFDB2F6 /* HomeView.swift in Sources */,
+				ADD187F0DAE5E332A7A5AA6B /* RootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAD0680482E7350B20E73122 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FD536327D9A8058591D8234 /* FocusGardenUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		44948E738920DB491491B232 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05F4B41DCC80F95B103E9320 /* FocusGarden */;
+			targetProxy = 1F290F0C1F623331083CF44C /* PBXContainerItemProxy */;
+		};
+		62D01650D45E6950FFC5414A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 05F4B41DCC80F95B103E9320 /* FocusGarden */;
+			targetProxy = D7AF45232196FB126C138DBD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1A16357A80FE43D90CD4238F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spaxedev.FocusGardenTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FocusGarden.app/FocusGarden";
+			};
+			name = Release;
+		};
+		2F23B70317F8BECD60BFFDB3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		4F6E7079F814E15F1F3FEBED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spaxedev.FocusGardenUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FocusGarden;
+			};
+			name = Debug;
+		};
+		580FC5A96C02B104C56E3E4B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Focus Garden";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.spaxedev.FocusGarden;
+				PRODUCT_NAME = FocusGarden;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6DDFED34A384F26F7EAB7383 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spaxedev.FocusGardenTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FocusGarden.app/FocusGarden";
+			};
+			name = Debug;
+		};
+		7D40EDFCFE9CA9352BD9CBF7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.spaxedev.FocusGardenUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FocusGarden;
+			};
+			name = Release;
+		};
+		B4320645A89E10EF69F5BB44 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		F92E71DF45D986599E5C0964 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Focus Garden";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.spaxedev.FocusGarden;
+				PRODUCT_NAME = FocusGarden;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1A410B07CE9909AAB6BD1B10 /* Build configuration list for PBXNativeTarget "FocusGardenUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F6E7079F814E15F1F3FEBED /* Debug */,
+				7D40EDFCFE9CA9352BD9CBF7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		557E2DF3F488B0AA19FF29A3 /* Build configuration list for PBXNativeTarget "FocusGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				580FC5A96C02B104C56E3E4B /* Debug */,
+				F92E71DF45D986599E5C0964 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C2184B9F7F487E096F13EA44 /* Build configuration list for PBXNativeTarget "FocusGardenTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6DDFED34A384F26F7EAB7383 /* Debug */,
+				1A16357A80FE43D90CD4238F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD01FA0C5BB2D6BACF250D9C /* Build configuration list for PBXProject "FocusGarden" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B4320645A89E10EF69F5BB44 /* Debug */,
+				2F23B70317F8BECD60BFFDB3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EA50238FB2582728B10CD53D /* XCLocalSwiftPackageReference "../FocusCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../FocusCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		98978B31191C6AFB675A17D3 /* FocusCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FocusCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 30EC72C5F32B6E230F399E98 /* Project object */;
+}

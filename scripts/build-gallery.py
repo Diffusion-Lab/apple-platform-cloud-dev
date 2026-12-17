@@ -121,6 +121,13 @@ def main() -> int:
             shutil.copy2(source, video_dir / destination_name)
             video_items.append((name, f"videos/{destination_name}"))
 
+    host_video = attachments_dir.parent / "simctl-home.mp4"
+    if host_video.is_file():
+        video_dir = output_dir / "videos"
+        video_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(host_video, video_dir / "00-simctl-home.mp4")
+        video_items.insert(0, ("simctl-home-demo", "videos/00-simctl-home.mp4"))
+
     cards = "\n".join(
         f'<figure><img src="screenshots/gallery/{html.escape(dst)}" alt="{html.escape(name)}" loading="lazy">'
         f"<figcaption>{html.escape(human_title(name))} <code>{html.escape(name)}</code></figcaption></figure>"

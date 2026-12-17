@@ -17,9 +17,10 @@ Use an **artifact-based visual inspection loop**, not a remote desktop:
    `gallery.html` locally in any browser on Windows. Inspect the screenshots,
    compare with previous runs, and read `logs/ui-tests.log` if something looks
    wrong.
-4. For motion/animation or a 3-minute walkthrough, record a short `.mp4` with
-   `xcrun simctl io <udid> recordVideo --codec=h264 <file>.mp4` inside the same
-   job and upload it with the screenshots.
+4. For motion/animation or a 3-minute walkthrough, the pipeline records a short
+   `.mp4` with `xcrun simctl io <udid> recordVideo --codec h264 --force
+   screenshots/simctl-home.mp4` during launch/screenshot and includes it in
+   `gallery.html` as `videos/00-simctl-home.mp4`.
 
 This gives full-resolution, repeatable visual evidence for ₹0, works with
 ephemeral VMs, and leaves a reviewable artifact trail on every run. A remote
@@ -32,7 +33,7 @@ small and costs either a paid Mac desktop or a custom self-hosted runner.
 | --- | --- | --- | --- | --- |
 | `simctl io screenshot` upload as artifact (host-side) | **Yes** — implemented | Yes (same image) | ₹0 on public repo | **Use** |
 | XCUITest `XCTAttachment` screenshots exported with `xcresulttool` (named, multi-screen) | **Yes** — implemented | Yes | ₹0 | **Use** |
-| `simctl io recordVideo` / screen recording artifacts | **Yes** (headless CoreSimulator supports video via `simctl`; test on first run) | Yes | ₹0 | **Use for motion** |
+| `simctl io recordVideo` (explicit launch clip) + XCTest failure recording | **Yes** — implemented; verified video artifact in `gallery.html` | Yes | ₹0 | **Use for motion/failure diagnosis** |
 | Static HTML gallery (`gallery.html`) with local browser viewing | **Yes** — agent builds gallery; human opens locally | Yes | ₹0 | **Use** |
 | Xcode `.xcresult` upload (attachments, test logs, activity logs) | **Yes** | Yes | ₹0 (keep retention short) | **Use** |
 | GitHub Actions job summary with embedded images | Markdown summary can list screenshot filenames; inline images would need a public URL (artifact URLs require login). Not implemented beyond counts/links. | Same | ₹0 | Optional: publish gallery to GitHub Pages if you want one-click viewing |
@@ -66,9 +67,12 @@ artifacts/simulator/
   gallery.html                    ← open this in a browser
   screenshots/
     simctl-home.png               ← host-side screenshot after simctl launch
+    simctl-home.mp4               ← explicit simctl recordVideo demo clip
+    gallery/00-simctl-home.png
     gallery/01-home-idle.png      ← exported XCUITest attachments, stable names
     gallery/02-home-bloom-earned.png
     gallery/03-garden-one-bloom.png
+    gallery/videos/00-simctl-home.mp4
     xcattachments/                ← raw xcresulttool export + manifest.json
   logs/
     build.log / build.err

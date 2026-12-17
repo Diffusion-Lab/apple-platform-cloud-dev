@@ -236,9 +236,11 @@ Detailed docs: `architecture/development-architecture.md`,
   load and real assistive hardware still need a human (ideally a borrowed
   device for 30–60 minutes) — see `research/accessibility-testing.md`.
 - **Screenshots/video:** named `XCTAttachment`s plus host-side `simctl`
-  screenshot; XCTest automatically records a screen-recording `.mp4`;
-  `build-gallery.py` curates successful named attachments and the recording
-  into `gallery.html` while leaving failure diagnostics in `xcattachments/`.
+  screenshot; the pipeline records an explicit `simctl io recordVideo` H.264
+  clip of the launch (`screenshots/simctl-home.mp4`); XCTest additionally
+  attaches a screen recording on failing UI tests. `build-gallery.py` curates
+  the successful named attachments plus the video into `gallery.html` while
+  leaving failure diagnostics in `xcattachments/`.
 - **What simulators cannot prove:** real performance/thermals/battery,
   haptics/120 Hz, camera/LiDAR/ARKit/Face ID, real cellular/Wi-Fi/BLE,
   Apple Pencil pressure/tilt/hover, genuine VoiceOver ergonomics, and
@@ -255,8 +257,10 @@ Full method: `research/simulator-testing.md`.
 **Recommended loop (implemented):** push → simulator run → download
 `simulator-artifacts-0` → open `gallery.html` locally. Contents:
 `00-simctl-home.png`, `01-home-idle.png`, `02-home-bloom-earned.png`,
-`03-garden-one-bloom.png`, and `videos/01-Screen-Recording-….mp4`, plus logs
-and `.xcresult` bundles.
+`03-garden-one-bloom.png`, and `videos/00-simctl-home.mp4` (explicit
+`simctl recordVideo` clip), plus logs and `.xcresult` bundles. On a failing
+UI test, XCTest's automatic failure diagnostics (App/Element screenshots, issue
+text, and its own screen recording) stay in `xcattachments/`.
 
 | Method | Ephemeral GitHub-hosted | Cost | Use |
 | --- | --- | --- | --- |

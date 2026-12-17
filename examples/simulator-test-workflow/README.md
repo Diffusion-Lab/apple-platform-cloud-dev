@@ -13,9 +13,9 @@ discover UDID (newest iOS runtime, exact device name preferred)
   → simctl boot + bootstatus -b
   → xcodebuild build-for-testing (one build: app + unit + UI test bundles)
   → simctl install .app
-  → simctl launch com.spaxedev.FocusGarden
-  → sleep 3 → simctl io screenshot  (host-side evidence)
-  → simctl terminate
+  → start simctl io recordVideo (H.264) → simctl launch com.spaxedev.FocusGarden
+  → sleep 3 → simctl io screenshot  (host-side evidence) → sleep 2
+  → simctl terminate → stop recording (SIGINT) → screenshots/simctl-home.mp4
   → open -a Simulator (starts UI-test services) → xcodebuild test-without-building
        -only-testing:FocusGardenUITests
        -destination-timeout 30 -test-timeouts-enabled YES
@@ -52,7 +52,7 @@ It also triggers on pull requests that touch
 | Test | Checks | Evidence |
 | --- | --- | --- |
 | `testFocusFlowNavigationAndScreenshots` | Launch, start 2-second fast session (`-uiTesting`), wait for bloom notice, open Garden, assert `1 bloom`; attachments `01-home-idle`, `02-home-bloom-earned`, `03-garden-one-bloom` | PNGs, `.xcresult`, XCUITest screen recording |
-| `testAccessibilityAudit` | `try app.performAccessibilityAudit()` on Home and Garden with no suppressions | `.xcresult`; on failure XCTest adds App/Element screenshots and a "Complete Issue Description" text attachment |
+| `testAccessibilityAudit` | `try app.performAccessibilityAudit()` on Home and Garden with no suppressions | `.xcresult`; on failure XCTest adds App/Element screenshots, a "Complete Issue Description" text attachment and a failure screen recording |
 
 ## Artifacts (`simulator-artifacts-0` or `simulator-artifacts-ipad`)
 
@@ -61,8 +61,10 @@ artifacts/simulator/
   gallery.html                     ← download and open in a browser
   screenshots/
     simctl-home.png                ← host-side screenshot
+    simctl-home.mp4                ← explicit simctl recordVideo clip
+    gallery/00-simctl-home.png
     gallery/01-home-idle.png …     ← curated named XCTest attachments
-    gallery/videos/01-Screen-Recording….mp4
+    gallery/videos/00-simctl-home.mp4
     xcattachments/                 ← raw export (includes failure diagnostics)
   logs/ build.log, build.err, ui-tests.log, ui-tests.err, simulator-app.log,
         open-simulator.log, xcresult-export.log, simctl-*.log

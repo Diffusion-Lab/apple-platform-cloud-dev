@@ -12,7 +12,7 @@ Canonical files:
 | Host-side home screenshot | `xcrun simctl io "$UDID" screenshot screenshots/simctl-home.png` after `simctl launch` + 3 s | `run-simulator-tests.sh` |
 | Named UI-state screenshots | `XCTAttachment(screenshot: app.screenshot())`, `lifetime = .keepAlways`, names `01-home-idle`, `02-home-bloom-earned`, `03-garden-one-bloom` | `FocusGardenUITests` |
 | Failure diagnostics | Automatic XCTest App Screenshot, Element Screenshot and "Complete Issue Description" text when an audit fails | XCTest on failure (raw files kept in `xcattachments/`, excluded from gallery) |
-| Screen recording | XCUITest automatically attaches a `Screen Recording …mp4` to the test result; `xcresulttool export attachments` writes it out | XCTest / `xcresulttool` |
+| Screen recording | `xcrun simctl io "$UDID" recordVideo --codec h264 --force screenshots/simctl-home.mp4` runs during launch/screenshot; stopped with SIGINT. (XCUITest separately attaches a `Screen Recording …mp4` only when a UI test fails.) | `run-simulator-tests.sh` |
 | Curated gallery | `scripts/build-gallery.py` reads `manifest.json`, keeps successful named PNGs + host screenshot + recordings, ignores automatic failure diagnostics, copies media with stable names, writes `gallery.html` | Python 3 step in the pipeline |
 
 An optional explicit `xcrun simctl io "$UDID" recordVideo --codec=h264 demo.mp4`
@@ -40,7 +40,7 @@ offline in Edge/Chrome/Firefox. It shows a responsive grid with captions and a
 - `screenshots/gallery/01-home-idle.png`
 - `screenshots/gallery/02-home-bloom-earned.png`
 - `screenshots/gallery/03-garden-one-bloom.png`
-- `screenshots/gallery/videos/01-Screen-Recording-….mp4`
+- `screenshots/gallery/videos/00-simctl-home.mp4` — explicit demo clip
 
 The run's artifact also contains `logs/simulator-app.log`,
 `build.log`, `ui-tests.log`, `result-bundles/*.xcresult` and `gallery.html`.
