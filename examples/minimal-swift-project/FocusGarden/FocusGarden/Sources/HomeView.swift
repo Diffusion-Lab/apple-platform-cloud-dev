@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var store: GardenStore
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var ringDiameter: CGFloat = 220
 
     private var statusText: String {
         if store.isRunning { return "Growing…" }
@@ -32,34 +33,40 @@ struct HomeView: View {
                 }
 
                 ZStack {
-                    Circle()
-                        .stroke(Color.secondary.opacity(0.2), lineWidth: 18)
+                    ZStack {
+                        Circle()
+                            .stroke(Color.secondary.opacity(0.2), lineWidth: 18)
 
-                    Circle()
-                        .trim(from: 0, to: store.progress)
-                        .stroke(
-                            Color.green,
-                            style: StrokeStyle(lineWidth: 18, lineCap: .round)
-                        )
-                        .rotationEffect(.degrees(-90))
-                        .animation(
-                            reduceMotion ? nil : .easeInOut(duration: 0.35),
-                            value: store.progress
-                        )
+                        Circle()
+                            .trim(from: 0, to: store.progress)
+                            .stroke(
+                                Color.green,
+                                style: StrokeStyle(lineWidth: 18, lineCap: .round)
+                            )
+                            .rotationEffect(.degrees(-90))
+                            .animation(
+                                reduceMotion ? nil : .easeInOut(duration: 0.35),
+                                value: store.progress
+                            )
+                    }
+                    .frame(width: ringDiameter, height: ringDiameter)
 
                     VStack(spacing: 4) {
                         Text(store.remainingText)
                             .font(.system(.largeTitle, design: .rounded).weight(.bold))
                             .monospacedDigit()
+                            .fixedSize(horizontal: true, vertical: true)
                             .accessibilityLabel("Time remaining \(store.remainingText)")
                             .accessibilityIdentifier("timerLabel")
 
                         Text(statusText)
                             .font(.headline)
+                            .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("sessionStateLabel")
                     }
+                    .padding(.horizontal, 12)
                 }
-                .frame(maxWidth: 250, maxHeight: 250)
                 .padding(8)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("Focus timer")

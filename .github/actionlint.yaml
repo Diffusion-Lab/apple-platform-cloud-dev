@@ -1,0 +1,6 @@
+self-hosted-runner:
+  labels:
+    - xcode-27
+    - blacksmith-6vcpu-macos-27
+    - blacksmith-12vcpu-macos-27
+    - blacksmith-6vcpu-macos-26

@@ -25,7 +25,7 @@ env:
   APP_DIR: examples/minimal-swift-project/FocusGarden
   CORE_DIR: examples/minimal-swift-project/FocusCore
   ARTIFACTS: artifacts/ci
-  REQUIRE_XCODE_MAJOR: "26"
+  REQUIRE_XCODE_MAJOR: "27"
 
 jobs:
   core-tests:
@@ -73,7 +73,7 @@ jobs:
     name: Xcode 27 build + unit tests (macOS)
     # Public repos: standard GitHub-hosted runners are free and unlimited.
     # Literal labels are used on purpose: runs-on expressions queued in our org tests.
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 30
     steps:
       - name: Checkout
