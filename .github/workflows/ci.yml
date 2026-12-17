@@ -119,8 +119,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             > >(tee "$LOG_DIR/build.log") 2> >(tee "$LOG_DIR/build.err" >&2)
 
-          WARNINGS="$(grep -h -c 'warning:' "$LOG_DIR/build.log" "$LOG_DIR/build.err" 2>/dev/null | awk '{s+=$1} END {print s+0}')"
-          ERRORS="$(grep -h -c 'error:' "$LOG_DIR/build.log" "$LOG_DIR/build.err" 2>/dev/null | awk '{s+=$1} END {print s+0}')"
+          WARNINGS="$(cat "$LOG_DIR/build.log" "$LOG_DIR/build.err" 2>/dev/null | grep -c 'warning:' || true)"
+          ERRORS="$(cat "$LOG_DIR/build.log" "$LOG_DIR/build.err" 2>/dev/null | grep -c 'error:' || true)"
           {
             echo "### Build diagnostics"
             echo
