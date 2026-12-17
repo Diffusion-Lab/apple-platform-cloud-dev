@@ -75,10 +75,10 @@ jobs:
           mkdir -p "$STAGE"
 
           rsync -a \
-            --exclude '.build' --exclude 'DerivedData' --exclude 'xcuserdata' \
+            --exclude '.build' --exclude '.swiftpm' --exclude 'DerivedData' --exclude 'xcuserdata' \
             --exclude '*.xcresult' --exclude '.DS_Store' \
             "$APP_DIR/" "$STAGE/FocusGarden/"
-          rsync -a --exclude '.build' --exclude '.DS_Store' "$CORE_DIR/" "$STAGE/FocusCore/"
+          rsync -a --exclude '.build' --exclude '.swiftpm' --exclude '.DS_Store' "$CORE_DIR/" "$STAGE/FocusCore/"
           cp examples/minimal-swift-project/README.md "$STAGE/README.md"
           if [[ -f examples/minimal-swift-project/CREDITS.md ]]; then
             cp examples/minimal-swift-project/CREDITS.md "$STAGE/CREDITS.md"
@@ -114,7 +114,7 @@ jobs:
           # A fresh DerivedData plus -disableAutomaticPackageResolution means any
           # remote package dependency would fail here instead of during judging.
           xcodebuild build-for-testing \
-            -project "$CHECK_DIR/FocusGarden/FocusGarden.xcodeproj" \
+            -project "$CHECK_DIR/FocusGarden/FocusGarden/FocusGarden.xcodeproj" \
             -scheme FocusGarden \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/OfflineDerivedData" \
