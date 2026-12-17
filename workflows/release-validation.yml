@@ -54,7 +54,7 @@ jobs:
           set -o pipefail
           mkdir -p artifacts/submission/logs
           xcodebuild build \
-            -project FocusGarden.xcodeproj \
+            -project "$APP_DIR/FocusGarden.xcodeproj" \
             -scheme FocusGarden \
             -configuration Release \
             -destination 'generic/platform=iOS Simulator' \

@@ -22,4 +22,6 @@ for name in ci.yml simulator-tests.yml release-validation.yml; do
   fi
 done
 
-[[ "$CHECK" == "1" ]] && echo "workflows/ copies are in sync."
+if [[ "$CHECK" == "1" ]]; then
+  echo "workflows/ copies are in sync."
+fi
