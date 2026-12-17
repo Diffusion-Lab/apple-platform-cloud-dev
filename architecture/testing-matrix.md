@@ -5,6 +5,12 @@ runner (Apple M1, 3 cores, 7 GB); macOS queue time and simulator cold boots
 vary, so treat them as planning numbers, not SLAs. Actual verified runs are in
 `reports/verification-log.md`.
 
+**Measured on the final runs (xcode-27):** CI all three jobs 6m21s (Linux 47s,
+Windows 2m04s, macOS build + unit tests 6m16s); simulator job 11m22s (UI tests
+56.6s total); release validation 2m24s. Earlier `macos-latest` + Xcode 26.6
+dev timings: Xcode build + unit tests 3m19s–5m11s; simulator probe 8m15s
+without UI tests.
+
 ## 1. Testing pyramid
 
 ```

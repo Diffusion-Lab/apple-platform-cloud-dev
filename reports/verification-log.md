@@ -12,18 +12,62 @@ and what remains unverified. Run logs are on GitHub at
 | Check | Run | Runner | Result |
 | --- | --- | --- | --- |
 | Xcode 27 image probe | [50156651125](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50156651125) | `xcode-27` | **Success**, 29 s. macOS 27.0.1 (26A434), Xcode 27.1 (27A9275), Swift 6.4 (swiftlang-6.4.0.34.1), iPhone Simulator SDK 27.1, iOS 27.0/27.1/27.2 + tvOS/watchOS/visionOS 27.x runtimes, 3 cores, 7.5 GB RAM, iPhone 17 selected on iOS 27.2 |
-| CI — Linux core, Windows core, Xcode 27 build + simulator unit tests | [50160306411](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50160306411) | `ubuntu-latest`, `windows-latest`, `xcode-27` | **See "Final runs" below** (status recorded after completion) |
-| Simulator UI tests + accessibility audit + screenshots + gallery | [50160328265](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50160328265) | `xcode-27` | **See "Final runs" below** |
-| Release validation + offline-clean rebuild | [50160343166](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50160343166) | `xcode-27` | **Success** (~2.5 min). `Verdict: PASS`, 18 passed checks, 0 warnings, 0 failures, 35 entries, 20,982 bytes, SHA-256 `8791330a8c1116f0478a0b2f7210d73a8161c3cc7272409a64fb5ce6201653f6`; offline-clean rebuild succeeded; includes `Brand.swift` |
+| CI — Linux core, Windows core, Xcode 27 build + simulator unit tests | [50162608831](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162608831) | `ubuntu-latest`, `windows-latest`, `xcode-27` | **Success**, 6m21s: Linux 9/9 (47 s), Windows 9/9 (2m04, Swift 6.4.1), Xcode 27.1 build + 2/2 simulator unit tests (6m16) |
+| Simulator UI tests + accessibility audit + screenshots + video + gallery | [50162627043](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162627043) | `xcode-27` | **Success**, 11m22s: 2 UI tests 0 failures (audit 33.638 s, flow 22.922 s, total 56.560 s); 4 PNGs + 66 KB H.264 video + `gallery.html` |
+| Release validation + offline-clean rebuild | [50162640827](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162640827) | `xcode-27` | **Success**, 2m24s: `Verdict: PASS`, 18 checks, 0 warnings, 0 failures, 35 entries, 20,982 bytes, SHA-256 `6298a575b701af11d36dc3be299ab527e1e0a8c79532c8933463074e65991541`; offline-clean rebuild succeeded |
 | Blacksmith live job | — | — | **Not executed** (no account/app). Configuration and billing verified from docs only |
 
-### Final CI run 50160306411
+### Final CI run 50162608831 — **all jobs passed on Xcode 27**
 
-*(Filled in after completion — see section below.)*
+Run window 21:32:10–21:38:31 UTC (6m21s). Run on the final commit with
+`Brand.swift`, the README/reports, and the committed generated project.
 
-### Final simulator run 50160328265
+- `FocusCore tests (Linux)`: passed (21:32:13–21:33:00, 47 s; 9 tests).
+- `FocusCore tests (Windows)`: passed (21:32:13–21:34:17, 2m04; Swift 6.4.1,
+  9 tests).
+- `Xcode 27 build + unit tests (macOS)`: passed (21:32:15–21:38:31, 6m16).
+  `xcode-27` runner: Xcode 27.1, iOS 27.2 simulator (iPhone 17), XcodeGen,
+  `build-for-testing`, `GardenStoreTests` 2/2 passed, logs and `.xcresult`
+  uploaded as `ci-macos-logs`. A previous run (50160306411) also passed in
+  8m26s before the video/docs commit.
 
-*(Filled in after completion — see section below.)*
+### Simulator runs on Xcode 27
+
+**50160328265 — passed** (job 21:20:20–21:30:32, 10m12s) after the
+`Brand.swift` contrast fix (`brandButtonFill` adaptive dark blue fill, white
+text ≈9:1; `brandTint` for secondary):
+
+- `testAccessibilityAudit` passed (23.987 s; Home and Garden, no suppressions).
+- `testFocusFlowNavigationAndScreenshots` passed (18.055 s); total
+  `Executed 2 tests, with 0 failures in 42.042 s`.
+- Gallery had 4 PNGs (host + 3 named attachments) but **no video**: XCTest
+  auto-attaches a screen recording only when a test fails.
+
+**50162627043 — final run passed** (job 21:32:19–21:43:41, **11m22s**) after
+adding an explicit `xcrun simctl io "$UDID" recordVideo --codec h264 --force
+screenshots/simctl-home.mp4` around launch/screenshot:
+
+- `testAccessibilityAudit` passed (33.638 s).
+- `testFocusFlowNavigationAndScreenshots` passed (22.922 s); total
+  `Executed 2 tests, with 0 failures in 56.560 s`; `** TEST EXECUTE SUCCEEDED **`.
+- `simctl-record.log`: "Recording started", "Recording completed. Writing to
+  disk.", "Wrote video to …/screenshots/simctl-home.mp4".
+- Artifacts verified: `gallery.html` (contains `<video controls …>`), 4 PNGs
+  (`00-simctl-home.png`, `01-home-idle.png`, `02-home-bloom-earned.png`,
+  `03-garden-one-bloom.png`), `simctl-home.mp4` (66 KB), gallery copy
+  `videos/00-simctl-home.mp4`, 3 named attachments in `xcattachments/`, logs
+  and `.xcresult`.
+
+### Final release run 50162640827 — **passed on Xcode 27**
+
+21:32:24–21:34:48 UTC (**2m24s**). `Verdict: PASS`, 18 passed checks, 0
+warnings, 0 failures, 35 entries, 20,982 bytes, SHA-256
+`6298a575b701af11d36dc3be299ab527e1e0a8c79532c8933463074e65991541`; app bundle
+`com.spaxedev.FocusGarden` executable `FocusGarden` minimumOS 18.0; offline-clean
+rebuild succeeded from the unzipped archive. An earlier run (50160343166)
+passed with the same contents before the video-script/docs commit: 18 checks,
+35 entries, SHA `8791330a…`. The generated `FocusGarden.xcodeproj` from the
+release artifact is committed in the repo.
 
 ## Timeline of executed work
 
@@ -171,8 +215,10 @@ override.
       now uses a plain button with that fill; secondary button uses dark
       blue tint. Gallery builder produced 4 images + 1 video correctly
       (`00-simctl-home.png`, `01`–`03` named attachments, recording MP4).
-13. **50160328265 — final run** (Xcode 27, with contrast fix): see "Final runs"
-    top section.
+13. **50160328265 — passed** (10m12s) on the final `Brand.swift` contrast fix;
+    **50162627043 — final passed run** (11m22s) added explicit
+    `simctl recordVideo`; 2 UI tests 0 failures, 4 screenshots + 66 KB video,
+    gallery `gallery.html`. See "Final runs" above.
 
 ## Cost verification
 

@@ -30,9 +30,9 @@ Full history, failures fixed and timings: [`reports/verification-log.md`](report
 | Check | Run | Result |
 | --- | --- | --- |
 | Xcode 27 runner inspection | [50156651125](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50156651125) | macOS 27.0.1 · **Xcode 27.1 (27A9275)** · Swift 6.4 · iPhone Simulator SDK 27.1 · iOS 27.0/27.1/27.2 runtimes |
-| CI: Linux core tests, **Windows** core tests (Swift 6.4.1), Xcode 27 build + simulator unit tests | [50160306411](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50160306411) | **See verification log** (earlier run 50137160904 passed Linux 9/9, Windows 9/9, macOS build + 2/2 unit tests) |
-| Simulator UI tests + accessibility audit + screenshots + recording + gallery | [50160328265](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50160328265) | **See verification log** |
-| Release validation + offline-clean rebuild | [50160343166](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50160343166) | **See verification log** (earlier run 50158437359: `Verdict: PASS`, 18 checks, 34 entries, 20,320 bytes, offline rebuild OK) |
+| CI: Linux core tests, **Windows** core tests (Swift 6.4.1), Xcode 27 build + simulator unit tests | [50162608831](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162608831) | **Passed in 6m21s.** Linux 9/9 tests; Windows 9/9 tests (Swift 6.4.1, x86_64-windows-msvc); Xcode 27.1 build + 2/2 simulator unit tests; logs and `.xcresult` uploaded |
+| Simulator UI tests + accessibility audit + screenshots + video + gallery | [50162627043](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162627043) | **Passed in 11m22s.** 2 UI tests, 0 failures (accessibility audit passed 33.6 s; flow passed 22.9 s); 4 PNGs + 66 KB H.264 demo video + `gallery.html` |
+| Release validation + offline-clean rebuild | [50162640827](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162640827) | **Passed in 2m24s.** `Verdict: PASS`, 18 checks, 0 warnings, 0 failures, 35 entries, 20,982 bytes, SHA-256 `6298a575…991541`; offline rebuild OK |
 | Blacksmith live job | — | Not executed (no account); docs verified and config included |
 
 ## Quick start

@@ -49,7 +49,7 @@ optional, org-only overflow runner with a $0 blocking spend limit.
 │                                                                                 │
 │  Artifacts (14–30 days) ──► download on Windows ──► open gallery.html locally    │
 └─────────────────────────────────────────────────────────────────────────────────┘
-                │ optional: repository variable MACOS_RUNNER
+                │ optional: scripts/use-blacksmith.sh
                 ▼
 ┌──────────────────── Blacksmith (optional, org only, not needed) ───────────────┐
 │  blacksmith-6vcpu-macos-27 · M4 6 vCPU / 24 GB · 150 free macOS min/month       │

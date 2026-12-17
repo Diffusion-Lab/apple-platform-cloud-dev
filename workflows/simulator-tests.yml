@@ -37,7 +37,7 @@ jobs:
   simulator-ui:
     name: UI tests + screenshots (${{ inputs.device_name || 'iPhone 17' }})
     # Public repos: standard GitHub-hosted macOS runners are free and unlimited.
-    # Blacksmith (org only): set repository variable MACOS_RUNNER=blacksmith-6vcpu-macos-27.
+    # Blacksmith (org only): install the app, set a $0 blocking spend limit, then run scripts/use-blacksmith.sh.
     runs-on: xcode-27
     timeout-minutes: 45
     env:

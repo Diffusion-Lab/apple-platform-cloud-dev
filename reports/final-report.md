@@ -60,9 +60,9 @@ The complete log with timings and failures fixed is in
 | Verification | Run | Runner | Result |
 | --- | --- | --- | --- |
 | Xcode 27 image probe | [50156651125](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50156651125) | `xcode-27` | Passed. macOS 27.0.1, **Xcode 27.1 (27A9275)**, Swift 6.4, iPhone Simulator SDK 27.1, iOS 27.0/27.1/27.2 runtimes, iPhone 17 selected; 3 cores, 7.5 GB RAM |
-| CI: Linux + Windows core tests, Xcode 27 build, simulator unit tests | [50157910721](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50157910721) | `ubuntu-latest`, `windows-latest`, `xcode-27` | **See verification log for final status.** Earlier dev run `50137160904` passed all three jobs: Linux 9 tests, Windows 9 tests (Swift 6.4.1), macOS build + 2 simulator tests |
-| Simulator UI tests + accessibility audit + screenshots + gallery | [50157087771](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50157087771) | `xcode-27` | **See verification log for final status.** Probe run `50136975813` proved the pipeline; found and led to a fix for an audit "Text clipped" finding |
-| Release validation + offline-clean rebuild | [50158437359](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50158437359) | `xcode-27` | **Passed in 2m37s.** `Verdict: PASS`, 18 passed checks, 0 warnings, 0 failures, 34 entries, 20,320 bytes, SHA-256 `9d9a21e5…fa3a7`; offline-clean rebuild succeeded |
+| CI: Linux + Windows core tests, Xcode 27 build, simulator unit tests | [50162608831](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162608831) | `ubuntu-latest`, `windows-latest`, `xcode-27` | **Passed in 6m21s.** Linux 9/9 tests; Windows 9/9 tests (Swift 6.4.1); Xcode 27.1 build + 2/2 simulator unit tests; logs and `.xcresult` uploaded |
+| Simulator UI tests + accessibility audit + screenshots + video + gallery | [50162627043](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162627043) | `xcode-27` | **Passed in 11m22s.** 2 UI tests, 0 failures (audit 33.6 s, flow 22.9 s); 4 PNGs, 66 KB H.264 video, `gallery.html`. Earlier runs found and fixed a "Text clipped" layout issue and a button contrast issue |
+| Release validation + offline-clean rebuild | [50162640827](https://github.com/spaxe-dev/apple-platform-cloud-dev/actions/runs/50162640827) | `xcode-27` | **Passed in 2m24s.** `Verdict: PASS`, 18 passed checks, 0 warnings, 0 failures, 35 entries, 20,982 bytes, SHA-256 `6298a575…991541`; offline-clean rebuild succeeded |
 | Blacksmith live job | — | `blacksmith-6vcpu-macos-27` | **Not executed** (no account/app installation); labels, specs and billing verified from official docs; switch script included |
 
 ---
@@ -294,13 +294,14 @@ Verified from Apple's eligibility, policy and Challenge pages (fetched
 | Disclosure | Third-party code/assets credited with reason; **all AI usage fully disclosed**; essays written by you |
 | Documents | Proof of enrollment (PDF/PNG/JPEG), dean/principal contact, essay answers, AI disclosure on the form |
 
-**What the pipeline produces:** `FocusGarden-SSC2027.zip` (34 entries, 20 KB)
+**What the pipeline produces:** `FocusGarden-SSC2027.zip` (35 entries, 20 KB)
 containing `FocusGarden/FocusGarden.xcodeproj` (app target + shared scheme),
-SwiftUI sources/tests, `project.yml`, `FocusCore` local package (Package.swift,
-source, tests), `README.md`, `CREDITS.md`. Validation run `50158437359`:
-18 checks passed, 0 warnings, 0 failures, no remote packages, no networking
-APIs, valid Info.plist, Mach-O executable (bundle `com.spaxedev.FocusGarden`,
-minimumOS 18.0), and the ZIP rebuilt cleanly offline. The built simulator app
+SwiftUI sources/tests (including `Brand.swift`), `project.yml`, `FocusCore`
+local package (Package.swift, source, tests), `README.md`, `CREDITS.md`.
+Validation run `50162640827`: 18 checks passed, 0 warnings, 0 failures, no
+remote packages, no networking APIs, valid Info.plist, Mach-O executable
+(bundle `com.spaxedev.FocusGarden`, minimumOS 18.0), SHA-256 `6298a575…991541`,
+and the ZIP rebuilt cleanly offline. The built simulator app
 and logs are uploaded alongside but outside the ZIP.
 
 **Is a Mac required by the submission?** No — the submission is a source

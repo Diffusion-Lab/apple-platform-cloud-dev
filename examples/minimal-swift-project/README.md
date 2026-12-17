@@ -25,9 +25,10 @@ The repository workflows do all of this for you:
   rules, and rebuilds it from the unzipped archive with a clean DerivedData.
 
 All three use the public standard GitHub-hosted `xcode-27` runner (Apple M1,
-3 cores, 7 GB RAM, Xcode 27 preinstalled) at no cost. To move to Blacksmith,
-set the repository variable `MACOS_RUNNER=blacksmith-6vcpu-macos-27` in an
-organisation that has the Blacksmith GitHub App installed.
+3 cores, 7 GB RAM, Xcode 27 preinstalled) at no cost. To move to Blacksmith
+(optional, org only), install the Blacksmith GitHub App, set a $0 blocking
+spend limit, then run `bash scripts/use-blacksmith.sh`; revert with
+`bash scripts/use-github-hosted.sh`.
 
 ## Run the business-logic tests locally on Windows
 
