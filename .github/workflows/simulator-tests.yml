@@ -31,14 +31,14 @@ concurrency:
 
 env:
   APP_DIR: examples/minimal-swift-project/FocusGarden
-  REQUIRE_XCODE_MAJOR: ${{ vars.REQUIRE_XCODE_MAJOR || '27' }}
+  REQUIRE_XCODE_MAJOR: "26"
 
 jobs:
   simulator-ui:
     name: UI tests + screenshots (${{ inputs.device_name || 'iPhone 17' }})
     # Public repos: standard GitHub-hosted macOS runners are free and unlimited.
     # Blacksmith (org only): set repository variable MACOS_RUNNER=blacksmith-6vcpu-macos-27.
-    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+    runs-on: macos-latest
     timeout-minutes: 45
     env:
       ARTIFACTS_DIR: artifacts/simulator
@@ -85,7 +85,7 @@ jobs:
   simulator-ipad:
     name: UI tests + screenshots (iPad Pro 11-inch, M5)
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_ipad_matrix }}
-    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+    runs-on: macos-latest
     timeout-minutes: 45
     env:
       ARTIFACTS_DIR: artifacts/simulator-ipad

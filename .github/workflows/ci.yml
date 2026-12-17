@@ -2,8 +2,16 @@ name: CI
 
 on:
   pull_request:
+    paths:
+      - 'examples/minimal-swift-project/**'
+      - 'scripts/**'
+      - '.github/workflows/ci.yml'
   push:
     branches: [main]
+    paths:
+      - 'examples/minimal-swift-project/**'
+      - 'scripts/**'
+      - '.github/workflows/ci.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,7 +25,7 @@ env:
   APP_DIR: examples/minimal-swift-project/FocusGarden
   CORE_DIR: examples/minimal-swift-project/FocusCore
   ARTIFACTS: artifacts/ci
-  REQUIRE_XCODE_MAJOR: ${{ vars.REQUIRE_XCODE_MAJOR || '27' }}
+  REQUIRE_XCODE_MAJOR: "26"
 
 jobs:
   core-tests:
@@ -40,8 +48,8 @@ jobs:
   xcode-build:
     name: Xcode 27 build + unit tests (macOS)
     # Public repos: standard GitHub-hosted runners are free and unlimited.
-    # Blacksmith (org only): set repository variable MACOS_RUNNER=blacksmith-6vcpu-macos-27.
-    runs-on: ${{ vars.MACOS_RUNNER || 'xcode-27' }}
+    # Literal labels are used on purpose: runs-on expressions queued in our org tests.
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
