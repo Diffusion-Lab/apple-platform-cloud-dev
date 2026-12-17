@@ -46,9 +46,6 @@ targets:
         - FocusGardenTests
         - FocusGardenUITests
       gatherCoverageData: true
-      coverageTargets:
-        - FocusGarden
-        - FocusCore
 
   FocusGardenTests:
     type: bundle.unit-test
