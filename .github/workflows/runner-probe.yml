@@ -1,5 +1,7 @@
 name: Runner probe
 on:
+  push:
+    branches: [probe]
   workflow_dispatch:
 jobs:
   macos26:
