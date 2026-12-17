@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 45
     env:
       ARTIFACTS_DIR: artifacts/simulator
-      DERIVED_DATA: ${{ runner.temp }}/DerivedData
+      DERIVED_DATA: ${{ github.workspace }}/.derived-data/iPhone
       DEVICE_NAME: ${{ inputs.device_name || 'iPhone 17' }}
       SKIP_UI_TESTS: ${{ inputs.skip_ui_tests || '0' }}
     steps:
@@ -88,7 +88,7 @@ jobs:
     timeout-minutes: 45
     env:
       ARTIFACTS_DIR: artifacts/simulator-ipad
-      DERIVED_DATA: ${{ runner.temp }}/DerivedData-iPad
+      DERIVED_DATA: ${{ github.workspace }}/.derived-data/iPad
       DEVICE_NAME: iPad Pro 11-inch (M5)
       SKIP_UI_TESTS: '0'
     steps:

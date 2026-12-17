@@ -1,0 +1,14 @@
+name: Runner probe
+on:
+  workflow_dispatch:
+jobs:
+  macos26:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - run: sw_vers; uname -m; ls -d /Applications/Xcode*.app; xcode-select -p; xcodebuild -version || true
+  macoslatest:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - run: sw_vers; uname -m; xcode-select -p; xcodebuild -version || true
